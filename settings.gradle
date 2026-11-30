@@ -1,3 +1,2 @@
-include 'desktop', 'core', 'server'
 rootProject.name = 'MyGame'
-include 'desktop', 'core', 'server'
+include ':core', ':desktop', ':server', ':android'
