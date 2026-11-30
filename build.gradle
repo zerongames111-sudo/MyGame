@@ -1,64 +1,17 @@
-allprojects {
-    version = '1.0'
-    ext {
-        gdxVersion = '1.13.1'
-    }
-
+buildscript {
     repositories {
-        mavenCentral()
         google()
+        mavenCentral()
     }
-}
-
-subprojects {
-    apply plugin: 'java-library'
-    
-    sourceSets.main.java.srcDirs = [ "src/" ]
-
-    java {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    tasks.withType(JavaCompile).configureEach {
-        options.encoding = 'UTF-8'
-    }
-}
-
-project(":core") {
     dependencies {
-        api "com.badlogicgames.gdx:gdx:$gdxVersion"
-        api "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
-        api "com.esotericsoftware:kryonet:2.22.0-RC1"
+        classpath 'com.android.tools.build:gradle:8.5.2'
     }
 }
 
-project(":desktop") {
-    dependencies {
-        implementation project(":core")
-        api "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
-        api "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
-        api "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop"
-    }
-}
-
-project(":server") {
-    dependencies {
-        implementation project(":core")
-        api "com.esotericsoftware:kryonet:2.22.0-RC1"
-    }
-}
-
-project(":server") {
-    task runServer(type: JavaExec) {
-        mainClass = 'com.mygame.GameServer'
-        classpath = sourceSets.main.runtimeClasspath
-    }
-}
-
-project(":desktop") {
-    task runGame(type: JavaExec) {
-        mainClass = 'com.mygame.DesktopLauncher'
-        classpath = sourceSets.main.runtimeClasspath
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url "https://sonatype.org" }
     }
 }
